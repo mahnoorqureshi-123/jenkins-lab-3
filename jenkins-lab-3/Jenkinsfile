@@ -1,0 +1,56 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_NAME = "TestApp"
+    }
+
+    parameters {
+        booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Deploy application or not')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                echo 'Code Checkout from GitHub'
+            }
+        }
+
+        stage('Hello CI/CD') {
+            steps {
+                echo 'Hello CI/CD'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'echo Building $APP_NAME'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'echo Running tests for $APP_NAME'
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                expression { params.DEPLOY == true }
+            }
+            steps {
+                echo 'Deploying Application...'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline Successful!'
+        }
+        failure {
+            echo 'Pipeline Failed!'
+        }
+    }
+}
